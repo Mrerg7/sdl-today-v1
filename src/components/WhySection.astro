@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+
+const valueProps = (await getCollection('value-props')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section class="max-w-5xl mx-auto px-6 pt-16 pb-12" id="why">
+  <div class="max-w-2xl">
+    <div class="uppercase tracking-[2px] text-xs font-semibold text-amber-700 mb-3">THE OPPORTUNITY</div>
+    <h2 class="text-5xl tracking-tighter font-semibold font-display">
+      Own the definitive domain<br />for Scottsdale today.
+    </h2>
+    <p class="mt-5 text-lg text-slate-600">
+      SDL.Today is short, modern, and perfectly positioned for timely content. It instantly communicates
+      "Scottsdale Today" — ideal for a blog, news site, sports coverage platform, or local political
+      commentary outlet. A rare opportunity to own the premium branding for current events and
+      conversation in one of Arizona's most dynamic communities.
+    </p>
+  </div>
+
+  <div class="mt-12 grid md:grid-cols-3 gap-5">
+    {
+      valueProps.map(({ data }) => (
+        <div class="value-card bg-white border border-slate-200 rounded-3xl p-7">
+          <div class="text-amber-700 text-xs tracking-widest font-semibold mb-3">{data.label}</div>
+          <div class="font-semibold text-xl tracking-tight">{data.title}</div>
+          <p class="mt-3 text-sm text-slate-600">{data.description}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>

@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+
+const marketStats = (await getCollection('market-stats')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section class="max-w-5xl mx-auto px-6 py-16" id="market">
+  <div class="max-w-2xl mb-10">
+    <div class="uppercase tracking-[2px] text-xs font-semibold text-amber-700 mb-3">THE MARKET</div>
+    <h2 class="text-4xl tracking-tighter font-semibold">
+      Scottsdale has a vibrant and engaged community hungry for timely local content.
+    </h2>
+    <p class="mt-4 text-slate-600">
+      With strong local sports culture, active civic life, robust events calendar, and ongoing
+      conversations around growth and quality of life, Scottsdale offers excellent opportunities for a
+      trusted source of current events, sports coverage, and political commentary.
+    </p>
+  </div>
+
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+    {
+      marketStats.map(({ data }) => (
+        <div class="bg-white border border-slate-200 rounded-3xl p-7">
+          <div class="text-amber-700 text-xs tracking-widest font-semibold mb-2">{data.label}</div>
+          <div class="font-semibold text-lg">{data.title}</div>
+          <p class="mt-3 text-sm text-slate-600">{data.description}</p>
+        </div>
+      ))
+    }
+  </div>
+
+  <p class="mt-8 text-xs text-slate-500 max-w-3xl">
+    Market insights based on Scottsdale's active sports culture, civic engagement, events scene, and
+    strong local identity. Demand for timely, trusted local content remains high.
+  </p>
+</section>
