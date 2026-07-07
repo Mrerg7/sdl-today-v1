@@ -7,6 +7,7 @@ export const SITE = {
   email: 'sales@desertrich.com',
   locale: 'en_US',
   location: 'Scottsdale, Arizona',
+  googleSiteVerification: 'iM8cVkCRIcUnAAYeC1r_FHLjBa2KX2vZJMzRmvNNK80',
 } as const;
 
 export const CF_IMAGES = {
