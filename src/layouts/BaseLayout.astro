@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE, OG_IMAGE, ACQUISITION_MAILTO, PUBLISHED_DATE } from '../config/site';
+import { SITE, OG_IMAGE, ACQUISITION_MAILTO, PUBLISHED_DATE, DOMAIN_PRICE } from '../config/site';
 
 interface Props {
   title?: string;
@@ -58,11 +58,41 @@ const structuredData = {
         '@type': 'Offer',
         url: ACQUISITION_MAILTO,
         availability: 'https://schema.org/InStock',
+        price: DOMAIN_PRICE.price,
+        priceCurrency: DOMAIN_PRICE.currency,
+        priceSpecification: {
+          '@type': 'PriceSpecification',
+          price: DOMAIN_PRICE.price,
+          minPrice: DOMAIN_PRICE.minPrice,
+          maxPrice: DOMAIN_PRICE.maxPrice,
+          priceCurrency: DOMAIN_PRICE.currency,
+        },
         seller: {
           '@type': 'Organization',
           name: SITE.name,
           email: SITE.email,
         },
+      },
+      review: [
+        {
+          '@type': 'Review',
+          author: { '@type': 'Organization', name: 'SDL Domains' },
+          datePublished: PUBLISHED_DATE,
+          reviewBody:
+            'A short, brandable .today domain ideally suited for timely Scottsdale news, sports, and local political commentary.',
+          reviewRating: {
+            '@type': 'Rating',
+            ratingValue: 5,
+            bestRating: 5,
+          },
+        },
+      ],
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: 5,
+        bestRating: 5,
+        reviewCount: 1,
+        ratingCount: 1,
       },
     },
     {

@@ -23,6 +23,14 @@ export const OG_IMAGE = cfImageUrl(CF_IMAGES.heroImageId);
 
 export const PUBLISHED_DATE = '2026-07-07';
 
+/** Asking price for Product/Offer structured data (USD). */
+export const DOMAIN_PRICE = {
+  price: '45000.00',
+  minPrice: 25000,
+  maxPrice: 45000,
+  currency: 'USD',
+} as const;
+
 export const ACQUISITION_MAILTO = `mailto:${SITE.email}?subject=${encodeURIComponent('sdl.today Domain Acquisition Inquiry')}&body=${encodeURIComponent('Hello,\n\nI am interested in acquiring sdl.today.\n\nIntended use:\nBudget range:\n\nThank you.')}`;
 
 export const SDL_PORTFOLIO = [
