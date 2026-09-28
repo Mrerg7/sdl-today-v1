@@ -1,53 +1,166 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --ink: #0c1222;
+  --ink-soft: #1a2336;
+  --paper: #f4f6f8;
+  --paper-elevated: #ffffff;
+  --line: #d8dee6;
+  --muted: #5b6577;
+  --accent: #0f766e;
+  --accent-bright: #14b8a6;
+  --accent-deep: #0d5c56;
+  --gold: #c4a35a;
+  --hero-veil: rgb(8 12 22 / 0.72);
+}
+
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
-    @apply bg-slate-50 text-slate-800 overflow-x-hidden font-sans antialiased;
+    @apply overflow-x-hidden antialiased;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgb(20 184 166 / 0.08), transparent 55%),
+      radial-gradient(900px 500px at 100% 0%, rgb(196 163 90 / 0.08), transparent 50%),
+      var(--paper);
+    color: var(--ink);
+    font-family: Manrope, ui-sans-serif, sans-serif;
+  }
+
+  ::selection {
+    background: rgb(20 184 166 / 0.25);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--accent-bright);
+    outline-offset: 2px;
   }
 }
 
 @layer components {
   .font-display {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-weight: 700;
-    line-height: 1.05;
+    font-family: Newsreader, Georgia, 'Times New Roman', serif;
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
   }
 
   .domain-name {
-    font-size: clamp(2.75rem, 11vw, 6.5rem);
-    line-height: 1;
-    letter-spacing: -0.04em;
+    font-size: clamp(3rem, 12vw, 7rem);
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+    font-weight: 800;
   }
 
   .hero-text-shadow {
     text-shadow:
-      0 1px 2px rgb(0 0 0 / 0.4),
-      0 4px 16px rgb(0 0 0 / 0.35);
+      0 1px 2px rgb(0 0 0 / 0.45),
+      0 8px 28px rgb(0 0 0 / 0.35);
   }
 
   .section-heading {
-    @apply text-3xl sm:text-4xl md:text-5xl tracking-tighter font-semibold;
+    @apply text-3xl sm:text-4xl md:text-5xl tracking-tight;
+    font-family: Newsreader, Georgia, serif;
+    font-weight: 600;
   }
 
-  .value-card {
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-      box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  .eyebrow {
+    @apply text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em];
+    color: var(--accent);
   }
 
-  .value-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.08);
+  .btn-primary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 px-7 py-3.5 text-sm sm:text-base font-semibold transition-all active:scale-[0.985];
+    background: var(--ink);
+    color: white;
+    border-radius: 0.75rem;
+  }
+
+  .btn-primary:hover {
+    background: var(--ink-soft);
+  }
+
+  .btn-accent {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 px-7 py-3.5 text-sm sm:text-base font-semibold transition-all active:scale-[0.985];
+    background: var(--accent);
+    color: white;
+    border-radius: 0.75rem;
+  }
+
+  .btn-accent:hover {
+    background: var(--accent-deep);
+  }
+
+  .btn-ghost {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 px-7 py-3.5 text-sm sm:text-base font-semibold transition-all;
+    border: 1px solid rgb(255 255 255 / 0.35);
+    color: white;
+    border-radius: 0.75rem;
+  }
+
+  .btn-ghost:hover {
+    background: rgb(255 255 255 / 0.1);
   }
 
   .nav-link {
-    @apply transition-colors duration-200;
+    @apply text-sm font-medium text-[color:var(--muted)] transition-colors duration-200;
   }
 
   .nav-link:hover {
-    @apply text-slate-900;
+    color: var(--ink);
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hero-kenburns {
+    animation: kenburns 28s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  @keyframes kenburns {
+    from {
+      transform: scale(1) translate3d(0, 0, 0);
+    }
+    to {
+      transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .hero-kenburns {
+      animation: none;
+    }
   }
 }

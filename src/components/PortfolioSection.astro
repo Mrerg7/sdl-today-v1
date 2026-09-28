@@ -2,20 +2,27 @@
 import { SDL_PORTFOLIO } from '../config/site';
 ---
 
-<section class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 text-center">
-  <div class="max-w-lg mx-auto">
-    <p class="text-sm text-slate-500">Part of the SDL family of premium Scottsdale &amp; Phoenix-focused domains</p>
-    <div class="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
+<section class="mx-auto max-w-content px-4 py-14 text-center sm:px-6 sm:py-16">
+  <div class="reveal mx-auto max-w-2xl">
+    <p class="text-sm text-[color:var(--muted)]">
+      Part of the SDL family of premium Scottsdale and Phoenix-focused domains
+    </p>
+    <ul class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-sm">
       {
-        SDL_PORTFOLIO.map((link, i) => (
-          <>
-            <a href={link.href} target="_blank" rel="noopener noreferrer" class="font-medium text-amber-700 hover:text-amber-800">
+        SDL_PORTFOLIO.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-semibold text-accent hover:text-accent-deep"
+              title={link.note}
+            >
               {link.label}
             </a>
-            {i < SDL_PORTFOLIO.length - 1 && <span class="text-slate-300 hidden md:inline">•</span>}
-          </>
+          </li>
         ))
       }
-    </div>
+    </ul>
   </div>
 </section>

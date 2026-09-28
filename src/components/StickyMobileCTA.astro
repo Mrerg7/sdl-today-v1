@@ -1,0 +1,21 @@
+---
+import { ACQUISITION_MAILTO, SITE } from '../config/site';
+---
+
+<div
+  class="fixed inset-x-0 bottom-0 z-50 border-t border-[color:var(--line)] bg-white/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden"
+  role="region"
+  aria-label="Mobile purchase actions"
+>
+  <div class="mx-auto flex max-w-content items-center gap-2">
+    <a
+      href={`mailto:${SITE.email}`}
+      class="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl border border-[color:var(--line)] px-3 text-sm font-semibold text-ink"
+    >
+      Email seller
+    </a>
+    <a href={ACQUISITION_MAILTO} class="btn-accent flex-1 px-3">
+      Make an offer
+    </a>
+  </div>
+</div>

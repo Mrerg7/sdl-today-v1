@@ -1,65 +1,187 @@
 ---
-import { ACQUISITION_MAILTO, SITE } from '../config/site';
+import { SITE, DOMAIN_PRICE } from '../config/site';
+
+const minPrice = DOMAIN_PRICE.minPrice.toLocaleString('en-US');
+const maxPrice = Number(DOMAIN_PRICE.maxPrice).toLocaleString('en-US');
 ---
 
-<section id="acquire" class="bg-slate-900 py-12 sm:py-16">
-  <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-    <div class="inline px-4 py-1 rounded-3xl bg-white/10 text-white text-xs tracking-[1.5px] font-medium mb-4">
-      SERIOUS INQUIRIES ONLY
-    </div>
-    <h2 class="text-white text-3xl sm:text-4xl md:text-5xl tracking-tighter font-semibold">Ready to own SDL.Today?</h2>
-    <p class="mt-4 text-white/70 max-w-md mx-auto">
-      Premium, timely domains that perfectly capture today's conversation in desirable local markets are
-      extremely rare. Contact us for confidential discussion.
-    </p>
+<section id="acquire" class="bg-ink py-16 text-white sm:py-20">
+  <div class="mx-auto grid max-w-content gap-12 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+    <div class="reveal">
+      <p class="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-accent-bright">Acquire sdl.today</p>
+      <h2 class="font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">
+        Ready to own the daily Scottsdale conversation?
+      </h2>
+      <p class="mt-4 max-w-md text-white/70">
+        Premium short .today domains in strong local markets are scarce. Share your intended use and we will respond
+        confidentially within 24–48 hours.
+      </p>
 
-    <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
-      <a
-        href={ACQUISITION_MAILTO}
-        class="w-full sm:w-auto inline-flex items-center justify-center gap-x-3 px-8 sm:px-10 py-3.5 sm:py-4 bg-white text-slate-900 hover:bg-amber-50 font-semibold text-base sm:text-lg rounded-3xl transition-all active:scale-[0.985] shadow-xl"
-      >
-        <span>Inquire About Acquisition</span>
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-        </svg>
-      </a>
-
-      <button
-        id="copy-email-btn"
-        type="button"
-        class="w-full sm:w-auto inline-flex items-center justify-center gap-x-3 px-8 py-3.5 sm:py-4 border border-white/30 hover:bg-white/10 text-white font-semibold text-base sm:text-lg rounded-3xl transition-all"
-      >
-        <span id="copy-btn-text">Copy Contact Email</span>
-      </button>
+      <ul class="mt-8 space-y-3 text-sm text-white/75">
+        <li class="flex gap-3">
+          <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-bright" aria-hidden="true"></span>
+          Asking range typically mid five figures (${minPrice}–${maxPrice} USD)
+        </li>
+        <li class="flex gap-3">
+          <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-bright" aria-hidden="true"></span>
+          Escrow-friendly transfer for buyer and seller protection
+        </li>
+        <li class="flex gap-3">
+          <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-bright" aria-hidden="true"></span>
+          Direct contact: <a class="underline decoration-white/30 underline-offset-2 hover:text-white" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </li>
+      </ul>
     </div>
 
-    <p class="mt-6 text-sm text-white/50">
-      Serious offers only. Comparable premium short .today domains in strong local markets trade in the mid five figures.
-    </p>
-    <p class="mt-4 text-sm text-white/50">
-      <a href={`mailto:${SITE.email}`} class="text-white/70 hover:text-white underline underline-offset-2">
-        {SITE.email}
-      </a>
-      &nbsp;•&nbsp; We typically respond within 24–48 hours. All inquiries are confidential.
-    </p>
+    <div class="reveal rounded-2xl bg-white p-5 text-ink shadow-soft sm:p-8">
+      <h3 class="text-xl font-semibold tracking-tight">Send an acquisition inquiry</h3>
+      <p class="mt-2 text-sm text-[color:var(--muted)]">
+        Opens your email client with a pre-filled message. No account required.
+      </p>
+
+      <form id="inquiry-form" class="mt-6 space-y-4" novalidate>
+        <div>
+          <label for="inquiry-name" class="mb-1.5 block text-sm font-medium">Name</label>
+          <input
+            id="inquiry-name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            required
+            class="min-h-11 w-full rounded-xl border border-[color:var(--line)] bg-paper px-3.5 py-2.5 text-base outline-none transition focus:border-accent"
+            placeholder="Your name"
+          />
+        </div>
+        <div>
+          <label for="inquiry-email" class="mb-1.5 block text-sm font-medium">Email</label>
+          <input
+            id="inquiry-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            class="min-h-11 w-full rounded-xl border border-[color:var(--line)] bg-paper px-3.5 py-2.5 text-base outline-none transition focus:border-accent"
+            placeholder="you@company.com"
+          />
+        </div>
+        <div>
+          <label for="inquiry-use" class="mb-1.5 block text-sm font-medium">Intended use</label>
+          <select
+            id="inquiry-use"
+            name="use"
+            required
+            class="min-h-11 w-full rounded-xl border border-[color:var(--line)] bg-paper px-3.5 py-2.5 text-base outline-none transition focus:border-accent"
+          >
+            <option value="">Select one</option>
+            <option>Local news / blog</option>
+            <option>Sports coverage</option>
+            <option>Political commentary</option>
+            <option>Events / community hub</option>
+            <option>Media brand / newsletter</option>
+            <option>Investment / other</option>
+          </select>
+        </div>
+        <div>
+          <label for="inquiry-budget" class="mb-1.5 block text-sm font-medium">Budget range (USD)</label>
+          <select
+            id="inquiry-budget"
+            name="budget"
+            required
+            class="min-h-11 w-full rounded-xl border border-[color:var(--line)] bg-paper px-3.5 py-2.5 text-base outline-none transition focus:border-accent"
+          >
+            <option value="">Select one</option>
+            <option>Under $25,000</option>
+            <option>$25,000 – $35,000</option>
+            <option>$35,000 – $45,000</option>
+            <option>$45,000+</option>
+            <option>Prefer to discuss</option>
+          </select>
+        </div>
+        <div>
+          <label for="inquiry-message" class="mb-1.5 block text-sm font-medium">Message <span class="font-normal text-[color:var(--muted)]">(optional)</span></label>
+          <textarea
+            id="inquiry-message"
+            name="message"
+            rows="3"
+            class="w-full rounded-xl border border-[color:var(--line)] bg-paper px-3.5 py-2.5 text-base outline-none transition focus:border-accent"
+            placeholder="Timeline, escrow preference, or questions"
+          ></textarea>
+        </div>
+
+        <p id="inquiry-error" class="hidden text-sm font-medium text-red-700" role="alert"></p>
+
+        <button type="submit" class="btn-accent w-full">
+          Email acquisition inquiry
+        </button>
+        <button
+          id="copy-email-btn"
+          type="button"
+          class="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-[color:var(--line)] px-4 py-3 text-sm font-semibold text-ink transition hover:bg-paper"
+        >
+          <span id="copy-btn-text">Copy {SITE.email}</span>
+        </button>
+      </form>
+    </div>
   </div>
 </section>
 
 <script>
-  function copyEmail() {
-    const email = 'sales@desertrich.com';
-    navigator.clipboard.writeText(email).then(() => {
-      const btn = document.getElementById('copy-btn-text');
+  const salesEmail = 'sales@desertrich.com';
+
+  document.getElementById('inquiry-form')?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const form = event.currentTarget as HTMLFormElement;
+    const data = new FormData(form);
+    const name = String(data.get('name') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const use = String(data.get('use') || '').trim();
+    const budget = String(data.get('budget') || '').trim();
+    const message = String(data.get('message') || '').trim();
+    const errorEl = document.getElementById('inquiry-error');
+
+    if (!name || !email || !use || !budget) {
+      if (errorEl) {
+        errorEl.textContent = 'Please complete name, email, intended use, and budget.';
+        errorEl.classList.remove('hidden');
+      }
+      return;
+    }
+
+    errorEl?.classList.add('hidden');
+
+    const body = [
+      'Hello,',
+      '',
+      'I am interested in acquiring sdl.today.',
+      '',
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Intended use: ${use}`,
+      `Budget range: ${budget}`,
+      message ? `Message: ${message}` : '',
+      '',
+      'Thank you.',
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    const mailto = `mailto:${salesEmail}?subject=${encodeURIComponent('sdl.today Domain Acquisition Inquiry')}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailto;
+  });
+
+  document.getElementById('copy-email-btn')?.addEventListener('click', async () => {
+    const btn = document.getElementById('copy-btn-text');
+    try {
+      await navigator.clipboard.writeText(salesEmail);
       if (btn) {
         const original = btn.textContent;
-        btn.textContent = 'Copied to clipboard!';
+        btn.textContent = 'Copied to clipboard';
         setTimeout(() => {
           btn.textContent = original;
         }, 2200);
       }
-    }).catch(() => {
-      window.location.href = 'mailto:sales@desertrich.com';
-    });
-  }
-  document.getElementById('copy-email-btn')?.addEventListener('click', copyEmail);
+    } catch {
+      window.location.href = `mailto:${salesEmail}`;
+    }
+  });
 </script>

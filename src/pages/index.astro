@@ -5,20 +5,24 @@ import Hero from '../components/Hero.astro';
 import WhySection from '../components/WhySection.astro';
 import UseCasesSection from '../components/UseCasesSection.astro';
 import MarketSection from '../components/MarketSection.astro';
+import FaqSection from '../components/FaqSection.astro';
 import AcquisitionCTA from '../components/AcquisitionCTA.astro';
 import PortfolioSection from '../components/PortfolioSection.astro';
 import Footer from '../components/Footer.astro';
+import StickyMobileCTA from '../components/StickyMobileCTA.astro';
 ---
 
 <BaseLayout>
   <Nav />
-  <main>
+  <main id="main">
     <Hero />
     <WhySection />
     <UseCasesSection />
     <MarketSection />
+    <FaqSection />
     <AcquisitionCTA />
     <PortfolioSection />
     <Footer />
   </main>
+  <StickyMobileCTA />
 </BaseLayout>

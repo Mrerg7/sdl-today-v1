@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# Prefer the canonical homepage
+Host: https://sdl.today
+
 Sitemap: https://sdl.today/sitemap-index.xml

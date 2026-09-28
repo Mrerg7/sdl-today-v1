@@ -4,13 +4,30 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['"Playfair Display"', 'Georgia', 'serif'],
+        sans: ['Manrope', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['Newsreader', 'Georgia', 'serif'],
       },
       colors: {
-        amber: {
-          brand: '#B45309',
+        ink: {
+          DEFAULT: '#0c1222',
+          soft: '#1a2336',
         },
+        paper: {
+          DEFAULT: '#f4f6f8',
+          elevated: '#ffffff',
+        },
+        accent: {
+          DEFAULT: '#0f766e',
+          bright: '#14b8a6',
+          deep: '#0d5c56',
+        },
+        gold: '#c4a35a',
+      },
+      maxWidth: {
+        content: '68rem',
+      },
+      boxShadow: {
+        soft: '0 18px 40px -24px rgb(12 18 34 / 0.35)',
       },
     },
   },

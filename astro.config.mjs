@@ -11,9 +11,9 @@ export default defineConfig({
       applyBaseStyles: false,
     }),
     sitemap({
-      changefreq: 'monthly',
-      priority: 0.9,
-      lastmod: new Date('2026-07-07'),
+      changefreq: 'weekly',
+      priority: 1.0,
+      lastmod: new Date('2026-09-28'),
     }),
   ],
   vite: {
@@ -21,6 +21,4 @@ export default defineConfig({
       assetsInlineLimit: 4096,
     },
   },
-  // No adapter — pure static for Cloudflare Workers Static Assets
-  // Deploy with: npm run deploy
 });

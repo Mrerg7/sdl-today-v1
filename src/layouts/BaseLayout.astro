@@ -1,6 +1,14 @@
 ---
 import '../styles/global.css';
-import { SITE, OG_IMAGE, ACQUISITION_MAILTO, PUBLISHED_DATE, DOMAIN_PRICE } from '../config/site';
+import {
+  SITE,
+  OG_IMAGE,
+  ACQUISITION_MAILTO,
+  PUBLISHED_DATE,
+  MODIFIED_DATE,
+  DOMAIN_PRICE,
+  FAQS,
+} from '../config/site';
 
 interface Props {
   title?: string;
@@ -24,42 +32,55 @@ const structuredData = {
   '@graph': [
     {
       '@type': 'WebSite',
-      '@id': `${SITE.url}/#website`,
+      '@id': `${SITE.url}#website`,
       url: SITE.url,
       name: SITE.name,
       description,
       inLanguage: 'en-US',
+      publisher: { '@id': `${SITE.url}#organization` },
     },
     {
       '@type': 'WebPage',
-      '@id': `${SITE.url}/#webpage`,
+      '@id': `${SITE.url}#webpage`,
       url: SITE.url,
       name: title,
       description,
-      isPartOf: { '@id': `${SITE.url}/#website` },
+      isPartOf: { '@id': `${SITE.url}#website` },
+      about: { '@id': `${SITE.url}#product` },
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: OG_IMAGE,
+      },
       datePublished: PUBLISHED_DATE,
-      dateModified: PUBLISHED_DATE,
+      dateModified: MODIFIED_DATE,
       inLanguage: 'en-US',
+      potentialAction: {
+        '@type': 'CommunicateAction',
+        name: 'Inquire about acquiring sdl.today',
+        target: ACQUISITION_MAILTO,
+      },
     },
     {
       '@type': 'Product',
-      '@id': `${SITE.url}/#product`,
+      '@id': `${SITE.url}#product`,
       name: 'sdl.today Premium Domain Name',
       description:
-        'The premier .today domain for timely news, sports coverage, and local political commentary in Scottsdale, Arizona. Available for acquisition.',
+        'Short, brandable .today domain for timely Scottsdale news, sports coverage, and local political commentary. Available for acquisition.',
       url: SITE.url,
-      image: OG_IMAGE,
+      image: [OG_IMAGE],
       category: 'Premium Domain Name',
+      sku: 'sdl.today',
       brand: {
         '@type': 'Brand',
         name: 'sdl.today',
       },
       offers: {
         '@type': 'Offer',
-        url: ACQUISITION_MAILTO,
+        url: SITE.url,
         availability: 'https://schema.org/InStock',
         price: DOMAIN_PRICE.price,
         priceCurrency: DOMAIN_PRICE.currency,
+        priceValidUntil: '2027-09-28',
         priceSpecification: {
           '@type': 'PriceSpecification',
           price: DOMAIN_PRICE.price,
@@ -68,45 +89,71 @@ const structuredData = {
           priceCurrency: DOMAIN_PRICE.currency,
         },
         seller: {
-          '@type': 'Organization',
-          name: SITE.name,
-          email: SITE.email,
+          '@id': `${SITE.url}#organization`,
         },
-      },
-      review: [
-        {
-          '@type': 'Review',
-          author: { '@type': 'Organization', name: 'SDL Domains' },
-          datePublished: PUBLISHED_DATE,
-          reviewBody:
-            'A short, brandable .today domain ideally suited for timely Scottsdale news, sports, and local political commentary.',
-          reviewRating: {
-            '@type': 'Rating',
-            ratingValue: 5,
-            bestRating: 5,
-          },
-        },
-      ],
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: 5,
-        bestRating: 5,
-        reviewCount: 1,
-        ratingCount: 1,
+        itemCondition: 'https://schema.org/NewCondition',
       },
     },
     {
       '@type': 'Organization',
-      '@id': `${SITE.url}/#organization`,
+      '@id': `${SITE.url}#organization`,
       name: 'SDL Domains',
       url: SITE.url,
       email: SITE.email,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE.url}favicon.svg`,
+      },
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Scottsdale',
         addressRegion: 'AZ',
         addressCountry: 'US',
       },
+      areaServed: {
+        '@type': 'City',
+        name: 'Scottsdale',
+        containedInPlace: {
+          '@type': 'State',
+          name: 'Arizona',
+        },
+      },
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'sales',
+        email: SITE.email,
+        availableLanguage: ['English'],
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${SITE.url}#breadcrumb`,
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: SITE.url,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'sdl.today Domain for Sale',
+          item: SITE.url,
+        },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE.url}#faq`,
+      mainEntity: FAQS.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
     },
   ],
 };
@@ -116,19 +163,34 @@ const structuredData = {
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#0c1222" />
+    <meta name="color-scheme" content="light" />
+    <meta name="format-detection" content="telephone=no" />
 
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta
       name="keywords"
-      content="SDL.Today, Scottsdale news domain for sale, sports blog domain Scottsdale, political commentary domain Arizona, premium .today domain"
+      content="sdl.today for sale, Scottsdale news domain, buy Scottsdale domain, sports blog domain Arizona, political commentary domain, premium .today domain, Scottsdale today"
     />
     <meta name="author" content="SDL Domains" />
-    <meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large'} />
+    <meta name="geo.region" content="US-AZ" />
+    <meta name="geo.placename" content="Scottsdale" />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+    />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" hreflang="en-US" href={canonicalURL} />
+    <link rel="alternate" hreflang="x-default" href={canonicalURL} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://imagedelivery.net" crossorigin />
+    <link rel="dns-prefetch" href="https://imagedelivery.net" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
@@ -139,28 +201,47 @@ const structuredData = {
     <meta property="og:image:secure_url" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="sdl.today — Premium Domain for Scottsdale News & Commentary"
-    />
+    <meta property="og:image:alt" content="sdl.today — Premium Scottsdale domain for sale" />
     <meta property="og:locale" content={SITE.locale} />
+    <meta property="product:price:amount" content={DOMAIN_PRICE.price} />
+    <meta property="product:price:currency" content={DOMAIN_PRICE.currency} />
+    <meta property="product:availability" content="in stock" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta
-      name="twitter:image:alt"
-      content="sdl.today — Premium Domain for Scottsdale News & Commentary"
-    />
+    <meta name="twitter:image:alt" content="sdl.today — Premium Scottsdale domain for sale" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
     {SITE.googleSiteVerification && (
       <meta name="google-site-verification" content={SITE.googleSiteVerification} />
     )}
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
-  <body>
+  <body class="pb-24 md:pb-0">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-ink focus:shadow-soft"
+    >
+      Skip to content
+    </a>
     <slot />
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
+      );
+
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    </script>
   </body>
 </html>
